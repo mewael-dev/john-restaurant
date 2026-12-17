@@ -5,7 +5,11 @@
 .header{
    align-items: center;
     display: flex;
-   
+   position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
     justify-content: space-around;
     padding: 10px 20px;
     background-color: black;
@@ -18,6 +22,7 @@
     height: 150px;
 }
 nav{
+  
     display: flex;
      align-items: center;
      padding-left: 80px;
@@ -84,6 +89,7 @@ nav a:hover{
 .body{
     background-color: black;
     font-family: 'Poppins', sans-serif;
+    margin-top: 70px;
 }
 .body1{
     display: flex;
@@ -254,6 +260,9 @@ nav a:hover{
  
   
 }
+.footer-row img{
+  margin-bottom: 20px;
+}
 
 .footer-last{
   display: flex;
@@ -271,9 +280,9 @@ nav a:hover{
 
 .muted {
   color: #faf6f6;
-  font-size: 24px;
-  margin-top: 15px;
-  padding-bottom:10px ;
+  font-size: 19px;
+  margin-top: 7px;
+ 
   padding-left: 55px;
 }
 .mutedp{
@@ -292,84 +301,131 @@ nav a:hover{
   text-decoration: none;
 }
 .footer-logo {
-  width: 180px;
+  width: auto;
   height:150px;
   border-radius: 80px;
   margin-left: 40px;
+  padding-top: 50px;
 }
-.socials a:hover{
-  background-color:red;
-  z-index: 1;
-}
-.form{
-  gap:30px;
-  font-size: 25px;
-  padding: 20px;
-  margin-left:300px;
-
-}
-.form label{
-  padding-right:15px;
-
-}
-.form input{
-   background: #0d0d0d;
-  border: 1px solid #a8a7a7;
-  border-radius: 10px;
-  padding: 12px;
-  MARGIN-BOTTOM: 20PX;
-  color: #fff;
-  font-size: 14px;
-  WIDTH: 35%;
-}
-
-.form input::placeholder{
-  padding-left:30px;
-}
-.form textarea{
-  border-style: solid;
-  border-radius: 25px;
-  width:75%;
-  PADDING: 25PX;
-  height: 135px;
-  margin-bottom: 35px;
-  margin-top: 30px;
- margin-left: 60px;
-}
-#contact{
-  margin-bottom:15px;
-
-}
-.conform{
+.contact-split-section {
+  padding: 180px 8% 80px;
   display: flex;
   justify-content: center;
-  align-items: center;
-  height: 45px;
-  gap: 80px;
-  width: 40%;
-  margin-left: 205px;
-
 }
-.btn2 {
+
+.contact-split-card {
+  display: flex;
+  max-width: 1050px;
+  width: 100%;
+  background-color: #1E1E1E;
+  border: 1px solid #2A2A2A;
+  overflow: hidden; /* Keeps the right image flush with the card edges */
+}
+
+/* Left Side: Hours & Form */
+.contact-split-left {
+  flex: 1.1;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+}
+
+.hours-title {
+  font-size: 32px;
+  font-weight: 300; /* Light weight like "Opening" in your reference */
+  color: #FFFFFF;
+  margin-bottom: 18px;
+}
+
+.hours-title span {
+  font-weight: 700; /* Bold weight like "Hours" in your reference */
+  color: #E63946;
+}
+
+.hours-list {
+  color: #D1D5DB;
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.contact-email {
+  color: #F4A261;
+  text-decoration: none;
+  font-size: 15px;
+  margin-bottom: 28px;
+  display: inline-block;
+}
+
+.contact-email:hover {
+  text-decoration: underline;
+}
+
+/* Stacked Minimalist Inputs */
+.minimal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.minimal-form input,
+.minimal-form textarea {
+  width: 100%;
+  background-color: #121212;
+  color: #FFFFFF;
+  border: 1px solid #444444; /* Crisp rectangular border */
+  border-radius: 0;          /* Sharp corners matching the reference image */
+  padding: 12px 14px;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.minimal-form input::placeholder,
+.minimal-form textarea::placeholder {
+  color: #888888;
+}
+
+.minimal-form input:focus,
+.minimal-form textarea:focus {
+  border-color: #E63946;
+}
+
+/* Outlined Rectangular Submit Button */
+.minimal-submit {
+  align-self: flex-start;
+  margin-top: 6px;
   background-color: transparent;
-  color: white;
-  text-decoration-color: #ffffff;
-  WIDTH: 70PX;
-  font-size: 25px;
-  border: 1px solid #888;
-  border-radius: 50px;
-  height: 45px;
-  font-size: 16px;
+  color: #FFFFFF;
+  border: 1px solid #FFFFFF;
+  border-radius: 0;
+  padding: 10px 28px;
+  font-size: 15px;
   cursor: pointer;
+  transition: all 0.25s ease;
 }
 
-.btn2:hover {
-  background-color: rgb(255, 38, 0);
-  color: black;
+.minimal-submit:hover {
+  background-color: #E63946;
+  border-color: #E63946;
+  color: #FFFFFF;
 }
-#bb:hover{
-  background-color: rgb(71, 248, 54);
+
+/* Right Side: Edge-to-Edge Photo */
+.contact-split-right {
+  flex: 1;
 }
+
+.contact-split-right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+   
 .intro h3{
   font-size: 45px;
   font-weight: 700;
@@ -383,36 +439,70 @@ nav a:hover{
   margin:0 150px 35px 130px;
  
 }
-.menu{
+.menu {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 30px;
-  padding: 20px;
+  gap: 40px;
+  padding: 20px 10%;
+  margin-top: 180px;
 }
-.menu img{
-  width: 350px;
-  height: 250px;
-  border-radius: 20px;
-}
-.menu h3{
+
+.menu h3 {
   width: 100%;
-  margin-left: 45%;
   font-size: 45px;
-  
+  text-align: center;
+  margin: 20px 0;
 }
-.menu p{
+
+/* Styles each individual food/drink card */
+.menu > div {
+  /* Sets 2 cards per row while accounting for the 40px gap */
+  width: calc(50% - 20px); 
+  max-width: 450px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.menu img {
   width: 100%;
-  margin-left: 35%;
-  font-size: 23px;
-  font-family: Times New Roman;
-   padding:0 35px 35px 35px;
+  max-width: 350px;
+  height: 250px;
+  object-fit: cover; /* Prevents images from looking stretched */
+  border-radius: 20px;
+  margin-bottom: 15px;
 }
+.menu h4 {
+  font-size: 27px;
+   color:#E63946;
+  font-style: italic;
+  margin: 0 0 8px;
+}
+.menu h5 {
+  font-size: 20px;
+  color: #d2cf1c;
+  font-style:bold;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0 0 8px;
+}
+.menu p {
+  width: 100%;
+  font-size: 17px;
+  color:#D1D5DB;
+  font-family: "Times New Roman", serif;
+  line-height: 1.5;
+  margin: 6px 0;
+  padding: 0 15px;
+}
+
 .reviews-section {
   background: #0d0d0d;
   color: #fff;
   padding: 60px 8%;
   text-align: center;
+  margin-top: 180px;
 }
 
 .reviews-header h2 {
@@ -531,34 +621,388 @@ nav a:hover{
   background: #73ff00;
   color: BLACK;
 }
-.intro h3{
-  margin-left: 35%;
-  margin-top: 0;
-  
+/* Remove background-color: black from * and put it on body */
+body {
+  background-color: #121212;
+  color: #D1D5DB;
+  font-family: Arial, sans-serif;
 }
-.story{
-  color: #c83232;
-  font-weight: bold;
-  text-transform: uppercase;
-  font-size: 21px;
-  letter-spacing: 1.5px;
-  margin: 20px 30px 5px 215px;
-  width: 100%;
-  font-size: 35px;
-}
-.intro2{
+
+.about-section {
+  padding: 180px 8% 80px; /* Clears your fixed header */
   display: flex;
   justify-content: center;
-  gap: 100px;
-  margin-top: 50px;
 }
-.intro2 h4{
-  color: #c83232;
-  font-weight: bold;
+
+.about-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  max-width: 1250px; /* Widened from 1100px for more breathing room */
+  width: 100%;
+  background-color: #1E1E1E;
+  padding: 50px;
+  border-radius: 20px;
+  border: 1px solid #2A2A2A;
+}
+
+.about-text {
+  flex: 1.5; /* Takes up 60% of the container width */
+  padding:20px;
+  border-radius: 20px;
+}
+
+.about-image {
+  flex: 1;   /* Takes up 40% of the container width */
+  height: auto;
+  
+}
+.about-image img {
+  width: 100%;
+  height: auto !important;      /* Overrides any fixed height */
+  max-height: none !important;  /* Prevents height caps */
+  object-fit: contain;          /* Stops CSS from zooming and cropping */
+  display: block;
+  border-radius: 16px;
+}
+
+.story {
+  color: #E63946;
+  font-size: 16px;
+  letter-spacing: 3px;
   text-transform: uppercase;
-  font-size: 27px;
-  letter-spacing: 1.5px;
+  margin-bottom: 8px;
 }
-.intro2 p{
-  margin:0%;
+
+.about-text h3 {
+  color: #FFFFFF;
+  font-size: 38px;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+.about-text > p {
+  color: #D1D5DB;
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 35px;
+}
+
+/* 3-Column Stats Row */
+.intro2 {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.stat-box {
+  flex: 1;
+  background-color: #121212;
+  padding: 20px 15px;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid #2A2A2A;
+}
+
+.stat-box h4 {
+  color: #F4A261; /* Warm gold accent */
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.stat-box p {
+  color: #D1D5DB;
+  font-size: 14px;
+}
+
+/* Call to Action Button */
+.about-btn {
+  display: inline-block;
+  background-color: #E63946;
+  color: #FFFFFF;
+  padding: 14px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.about-btn:hover {
+  background-color: #c92a37;
+}
+
+/* Right Column Image */
+
+
+.about-image img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.phone-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #D1D5DB;
+  font-size: 15px;
+  margin: 0 0 4px 0; /* Tightens the gap above the digits */
+}
+
+.footer-phone {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  margin-top: 11px; /* Vertically aligns the icon with the text */
+}
+
+.phone-number {
+  color: #F4A261;
+  font-weight: bold;
+  font-size: 16px;
+  margin: 0;
+  padding-left: 24px; /* Lines the digits up directly under "Phone number" */
+}
+/* .footer-row span { */
+  /* color: #F4A261;
+  font-weight: bold;
+  font-size: 16px; */
+  
+/* } */
+.pho {
+  color: #F4A261;
+  font-weight: bold;
+  font-size: 16px;
+  margin-left: 84px; /* Lines the digits up directly under "Phone number" */
+}
+/* =========================================
+   MOBILE 
+   ========================================= */
+
+
+
+@media (max-width: 768px) {
+
+  /* 1. HEADER & NAVIGATION */
+  .header {
+    flex-direction: column;
+    padding: 10px 15px;
+    gap: 10px;
+  }
+
+  #img1 {
+    width: 150px;
+    height: auto;
+  }
+
+  nav {
+    padding-left: 0;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  .search-box {
+    margin-left: 0;
+    width: 90%;
+    max-width: 320px;
+    padding: 3px 8px;
+  }
+
+  /* 2. HOME PAGE HERO & QUOTE SECTION */
+  .body1 {
+    flex-direction: column;
+    padding: 230px 6% 40px; /* Clears the taller stacked mobile header */
+    text-align: center;
+    min-height: auto;
+  }
+
+  .left-text {
+    max-width: 100%;
+    z-index: 2;
+     background: transparent;
+  }
+
+  .left-text h1 {
+    font-size: 38px;
+  }
+
+  .left-text p {
+    font-size: 16px;
+  }
+
+  .left-text span {
+    display: block;
+    margin-left: 0;
+    margin-top: 15px;
+  }
+
+  .right-img {
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
+    margin-top: 30px;
+    width: 100%;
+    z-index: -1; /* Ensures the image doesn't overlap the text */
+  }
+
+  .right-img img {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .body-about {
+    justify-content: center;
+    min-height: auto;
+    padding: 50px 6%;
+  }
+
+  .bgfork {
+    width: 100%;
+    opacity: 0.25; /* Dims background image so white text stays readable */
+  }
+
+  .body-about-right {
+    width: 100%;
+    max-width: 100%;
+    align-items: center;
+  }
+
+  .fgfork {
+    width: 220px;
+    height: auto;
+    margin-left: 0;
+  }
+
+  .quote-box {
+    padding: 15px 20px;
+  }
+
+  .quote-box p {
+    font-size: 16px;
+  }
+
+  /* 3. MENU PAGE (1 CARD PER ROW ON MOBILE) */
+  .menu {
+    margin-top: 240px;
+    padding: 20px 6%;
+    gap: 25px;
+  }
+
+  .menu h3 {
+    font-size: 32px;
+  }
+
+  .menu > div {
+    width: 100%; /* Stacks 1 item per row on phones */
+    max-width: 100%;
+  }
+
+  .menu img {
+    max-width: 100%;
+    height: 220px;
+  }
+
+  /* 4. ABOUT US PAGE */
+  .about-section {
+    padding: 240px 6% 50px;
+  }
+
+  .about-container {
+    flex-direction: column;
+    padding: 25px 20px;
+    gap: 30px;
+  }
+
+  .about-text {
+    padding: 0;
+  }
+
+  .about-text h3 {
+    font-size: 28px;
+  }
+
+  .intro2 {
+    flex-direction: column; /* Stacks the 3 stat boxes vertically */
+    gap: 12px;
+  }
+
+  /* 5. CONTACT US PAGE */
+  .contact-split-section {
+    padding: 240px 6% 50px;
+  }
+
+  .contact-split-card {
+    flex-direction: column;
+  }
+
+  .contact-split-left {
+    padding: 30px 20px;
+  }
+
+  .contact-split-right img {
+    height: 280px;
+  }
+
+  /* 6. REVIEWS PAGE */
+  .reviews-section {
+    margin-top: 230px;
+    padding: 40px 6%;
+  }
+
+  .rate-form {
+    padding: 25px 20px;
+  }
+
+  .rate-form button {
+    margin-left: 0;
+    width: 100%; /* Full-width submit button on mobile */
+  }
+
+  /* 7. FOOTER */
+  .footer {
+    margin: 20px 0 0 0;
+    padding: 30px 6%;
+  }
+
+  .footer-row {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .footer-logo {
+    margin: 0 auto 15px;
+    padding-top: 0;
+    height: 110px;
+  }
+
+  .muted, .mutedp, .pho, .phone-number {
+    padding-left: 0;
+    margin-left: 0;
+  }
+
+  .phone-label {
+    justify-content: center;
+  }
+
+  .footer-last {
+    align-items: center;
+    padding: 10px 0;
+    gap: 20px;
+  }
+
+  #links2 {
+    margin-right: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    font-size: 16px;
+  }
 }
